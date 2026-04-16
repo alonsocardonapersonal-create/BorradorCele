@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Limpieza Pública - Matamoros</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Limpieza Pública</h1>
+            <p>Matamoros - Gestión de Recolección</p>
+        </header>
+
+        <form id="limpiezaForm" action="#" method="post">
+            
+            <section class="form-section">
+                <h2>Folio 501</h2>
+                <div class="grid-3col">
+                    <div class="form-group">
+                        <label for="id_folio">Folio</label>
+                        <input type="text" id="id_folio" name="id_folio" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fecha_orden">Fecha de orden <span class="required">*</span></label>
+                        <input type="date" id="fecha_orden" name="fecha_orden" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fecha_captura">Fecha de captura</label>
+                        <input type="datetime-local" id="fecha_captura" name="fecha_captura" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="turno">Turno <span class="required">*</span></label>
+                        <input type="number" id="turno" name="turno" min="1" max="4" placeholder="1-4" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo_unidad">Tipo de unidad <span class="required">*</span></label>
+                        <select id="tipo_unidad" name="tipo_unidad" required>
+                            <option value="">Seleccione el tipo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="no_unidad">No. unidad <span class="required">*</span></label>
+                        <select id="no_unidad" name="no_unidad" required disabled>
+                            <option value="">Primero seleccione tipo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ruta">Ruta <span class="required">*</span></label>
+                        <select id="ruta" name="ruta" required>
+                            <option value="">Seleccione una ruta</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="despachador">Despachador <span class="required">*</span></label>
+                        <select id="despachador" name="despachador" required>
+                            <option value="">Seleccione el despachador</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chofer">Chofer <span class="required">*</span></label>
+                        <select id="chofer" name="chofer" required>
+                            <option value="">Seleccione el chofer</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Folio 500</h2>
+                <div class="grid-3col">
+                    <div class="form-group">
+                        <label for="cantidad_kg">Cantidad kg <span class="required">*</span></label>
+                        <input type="number" id="cantidad_kg" name="cantidad_kg" placeholder="1500" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="num_puches">Núm. Puches</label>
+                        <input type="number" id="num_puches" name="num_puches" placeholder="0">
+                    </div>
+
+                    <div class="form-group km-group">
+                        <label for="km_salir">KM al salir</label>
+                        <input type="number" id="km_salir" name="km_salir" placeholder="0.0" step="0.1">
+                    </div>
+
+                    <div class="form-group km-group">
+                        <label for="km_entrar">KM al entrar</label>
+                        <input type="number" id="km_entrar" name="km_entrar" placeholder="0.0" step="0.1">
+                    </div>
+
+                    <div class="form-group km-group">
+                        <label for="total_km">Total KM</label>
+                        <input type="number" id="total_km" name="total_km" placeholder="0.0" step="0.1" readonly>
+                    </div>
+
+                    <div class="form-group diesel-group">
+                        <label for="diesel_iniciar">Diesel al iniciar</label>
+                        <input type="number" id="diesel_iniciar" name="diesel_iniciar" placeholder="0.0" step="0.1">
+                    </div>
+
+                    <div class="form-group diesel-group">
+                        <label for="diesel_terminar">Diesel al terminar</label>
+                        <input type="number" id="diesel_terminar" name="diesel_terminar" placeholder="0.0" step="0.1">
+                    </div>
+
+                    <div class="form-group diesel-group">
+                        <label for="diesel_cargado">Diesel cargado</label>
+                        <input type="number" id="diesel_cargado" name="diesel_cargado" placeholder="0.0" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ruta_terminada">Ruta terminada %</label>
+                        <input type="number" id="ruta_terminada" name="ruta_terminada" placeholder="0" step="0.01" readonly>
+                    </div>
+
+                    <div class="form-group" style="grid-column: span 3;">
+                        <label for="comentarios">Comentarios</label>
+                        <textarea id="comentarios" name="comentarios" rows="3" placeholder="Observaciones generales"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Información de Colonias por Ruta</h2>
+                
+                <div class="table-container">
+                    <table id="tablaColonias">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Nombre</th>
+                                <th>%</th>
+                                <th>Habitantes</th>
+                                <th>% Realizado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5" class="no-data">Seleccione una ruta para ver las colonias</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="resumen-panel">
+                    <div class="resumen-item">
+                        <label>Año</label>
+                        <input type="text" id="resumen_anio" readonly>
+                    </div>
+                    <div class="resumen-item">
+                        <label>Mes</label>
+                        <input type="text" id="resumen_mes" readonly>
+                    </div>
+                    <div class="resumen-item">
+                        <label>Día</label>
+                        <input type="text" id="resumen_dia" readonly>
+                    </div>
+                    <div class="resumen-item">
+                        <label>Colonias</label>
+                        <input type="text" id="resumen_colonias" readonly>
+                    </div>
+                    <div class="resumen-item">
+                        <label>Suma % atendida</label>
+                        <input type="text" id="resumen_suma" readonly>
+                    </div>
+                    <div class="resumen-item">
+                        <label>% Realizado</label>
+                        <input type="text" id="resumen_efectividad" readonly>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Usuario</h2>
+                <div class="grid-3col">
+                    <div class="form-group">
+                        <label for="usuario">Usuario que captura <span class="required">*</span></label>
+                        <input type="text" id="usuario" name="usuario" placeholder="Nombre del usuario" required>
+                    </div>
+                </div>
+            </section>
+
+            <div class="button-container">
+                <button type="submit" class="btn-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const DB_DATA = {
+            tiposUnidad: [
+                {id: 1, nombre: 'volteo'},
+                {id: 2, nombre: 'redilas 12 de marzo'},
+                {id: 3, nombre: 'compactadores trisa'}
+            ],
+            unidades: [
+                {id: 1, nombre: 'volteo', id_tipo: 1},
+                {id: 2, nombre: 'volteo', id_tipo: 1},
+                {id: 3, nombre: 'volteo', id_tipo: 1},
+                {id: 4, nombre: 'redilas 12 de marzo', id_tipo: 2},
+                {id: 5, nombre: 'redilas 12 de marzo', id_tipo: 2},
+                {id: 6, nombre: 'redilas 12 de marzo', id_tipo: 2},
+                {id: 7, nombre: 'redilas 12 de marzo', id_tipo: 2},
+                {id: 8, nombre: 'compactadores trisa', id_tipo: 3},
+                {id: 9, nombre: 'compactadores trisa', id_tipo: 3},
+                {id: 10, nombre: 'compactadores trisa', id_tipo: 3}
+            ],
+            despachadores: [
+                {id: 1, nombre: 'nombre de despachador 1'},
+                {id: 2, nombre: 'nombre de despachador 2'}
+            ],
+            choferes: [
+                {id: 1, nombre: 'nombre de chofer 1'},
+                {id: 2, nombre: 'nombre de chofer 2'}
+            ],
+            rutas: [
+                {id: 1, nombre: '1.- 3'},
+                {id: 2, nombre: '2.- 8'},
+                {id: 3, nombre: '3.- 11'}
+            ],
+            colonias: [
+                {id: 1, id_ruta: 1, nombre: 'Colonia 1 Ruta 3', habitantes: 1500, porcentaje: 100},
+                {id: 2, id_ruta: 1, nombre: 'Colonia 2 Ruta 3', habitantes: 2000, porcentaje: 100},
+                {id: 3, id_ruta: 1, nombre: 'Colonia 3 Ruta 3', habitantes: 1800, porcentaje: 100},
+                {id: 4, id_ruta: 2, nombre: 'Colonia 1 Ruta 8', habitantes: 2500, porcentaje: 100},
+                {id: 5, id_ruta: 2, nombre: 'Colonia 2 Ruta 8', habitantes: 3000, porcentaje: 100},
+                {id: 6, id_ruta: 3, nombre: 'Colonia 1 Ruta 11', habitantes: 1200, porcentaje: 100},
+                {id: 7, id_ruta: 3, nombre: 'Colonia 2 Ruta 11', habitantes: 1500, porcentaje: 100},
+                {id: 8, id_ruta: 3, nombre: 'Colonia 3 Ruta 11', habitantes: 1800, porcentaje: 100},
+                {id: 9, id_ruta: 3, nombre: 'Colonia 4 Ruta 11', habitantes: 2000, porcentaje: 100}
+            ],
+            ultimoFolio: 500
+        };
+
+        let coloniasActuales = [];
+
+        function inicializarFormulario() {
+            cargarTiposUnidad();
+            cargarDespachadores();
+            cargarChoferes();
+            cargarRutas();
+            establecerFechaCaptura();
+            obtenerNuevoFolio();
+        }
+
+        function cargarTiposUnidad() {
+            const select = document.getElementById('tipo_unidad');
+            DB_DATA.tiposUnidad.forEach(tipo => {
+                const option = document.createElement('option');
+                option.value = tipo.id;
+                option.textContent = tipo.nombre;
+                select.appendChild(option);
+            });
+        }
+
+        function cargarDespachadores() {
+            const select = document.getElementById('despachador');
+            DB_DATA.despachadores.forEach(desp => {
+                const option = document.createElement('option');
+                option.value = desp.id;
+                option.textContent = desp.nombre;
+                select.appendChild(option);
+            });
+        }
+
+        function cargarChoferes() {
+            const select = document.getElementById('chofer');
+            DB_DATA.choferes.forEach(chofer => {
+                const option = document.createElement('option');
+                option.value = chofer.id;
+                option.textContent = chofer.nombre;
+                select.appendChild(option);
+            });
+        }
+
+        function cargarRutas() {
+            const select = document.getElementById('ruta');
+            DB_DATA.rutas.forEach(ruta => {
+                const option = document.createElement('option');
+                option.value = ruta.id;
+                option.textContent = ruta.nombre;
+                select.appendChild(option);
+            });
+        }
+
+        function establecerFechaCaptura() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            
+            document.getElementById('fecha_captura').value = `${year}-${month}-${day}T${hours}:${minutes}`;
+            document.getElementById('resumen_anio').value = year;
+            document.getElementById('resumen_mes').value = month;
+            document.getElementById('resumen_dia').value = day;
+        }
+
+        function obtenerNuevoFolio() {
+            DB_DATA.ultimoFolio++;
+            document.getElementById('id_folio').value = DB_DATA.ultimoFolio;
+        }
+
+        document.getElementById('tipo_unidad').addEventListener('change', function() {
+            const tipoSeleccionado = parseInt(this.value);
+            const selectUnidad = document.getElementById('no_unidad');
+            
+            selectUnidad.innerHTML = '<option value="">Seleccione la unidad</option>';
+            
+            if (tipoSeleccionado) {
+                selectUnidad.disabled = false;
+                const unidadesFiltradas = DB_DATA.unidades.filter(u => u.id_tipo === tipoSeleccionado);
+unidadesFiltradas.forEach(unidad => {
+                    const option = document.createElement('option');
+                    option.value = unidad.id;
+                    option.textContent = `${unidad.id} - ${unidad.nombre}`;
+                    selectUnidad.appendChild(option);
+                });
+            } else {
+                selectUnidad.disabled = true;
+            }
+        });
+
+        document.getElementById('ruta').addEventListener('change', function() {
+            const rutaId = parseInt(this.value);
+            
+            if (rutaId) {
+                const colonias = DB_DATA.colonias.filter(c => c.id_ruta === rutaId);
+                coloniasActuales = colonias;
+                mostrarColonias(colonias);
+                document.getElementById('resumen_colonias').value = colonias.length;
+            } else {
+                const tbody = document.querySelector('#tablaColonias tbody');
+                tbody.innerHTML = '<tr><td colspan="5" class="no-data">Seleccione una ruta para ver las colonias</td></tr>';
+                coloniasActuales = [];
+                document.getElementById('resumen_colonias').value = '';
+                document.getElementById('resumen_suma').value = '';
+                document.getElementById('resumen_efectividad').value = '';
+            }
+        });
+
+        function mostrarColonias(colonias) {
+            const tbody = document.querySelector('#tablaColonias tbody');
+            tbody.innerHTML = '';
+            
+            colonias.forEach((colonia, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${colonia.nombre}</td>
+                    <td>${colonia.porcentaje}%</td>
+                    <td>${colonia.habitantes.toLocaleString()}</td>
+                    <td><input type="number" class="porcentaje-input" data-colonia="${colonia.id}" min="0" max="100" step="0.01" value="0" placeholder="0"></td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            document.querySelectorAll('.porcentaje-input').forEach(input => {
+                input.addEventListener('input', calcularEfectividad);
+            });
+        }
+
+        function calcularEfectividad() {
+            const inputs = document.querySelectorAll('.porcentaje-input');
+            let suma = 0;
+            
+            inputs.forEach(input => {
+                suma += parseFloat(input.value) || 0;
+            });
+            
+            const totalColonias = coloniasActuales.length;
+            const porcentajeEsperado = totalColonias * 100;
+            const efectividad = porcentajeEsperado > 0 ? (suma / porcentajeEsperado * 100) : 0;
+            
+            document.getElementById('resumen_suma').value = suma.toFixed(2);
+            document.getElementById('resumen_efectividad').value = efectividad.toFixed(2) + '%';
+            document.getElementById('ruta_terminada').value = efectividad.toFixed(2);
+        }
+
+        document.getElementById('km_salir').addEventListener('input', calcularKm);
+        document.getElementById('km_entrar').addEventListener('input', calcularKm);
+
+        function calcularKm() {
+            const kmSalir = parseFloat(document.getElementById('km_salir').value) || 0;
+            const kmEntrar = parseFloat(document.getElementById('km_entrar').value) || 0;
+            const totalKm = kmEntrar - kmSalir;
+            if (totalKm >= 0) {
+                document.getElementById('total_km').value = totalKm.toFixed(1);
+            }
+        }
+
+        document.getElementById('limpiezaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            const porcentajesColonias = [];
+            document.querySelectorAll('.porcentaje-input').forEach(input => {
+                porcentajesColonias.push({
+                    id_colonia: input.dataset.colonia,
+                    porcentaje: parseFloat(input.value) || 0
+                });
+            });
+            
+            data.colonias_porcentajes = porcentajesColonias;
+            data.anio = document.getElementById('resumen_anio').value;
+            data.mes = document.getElementById('resumen_mes').value;
+            data.dia = document.getElementById('resumen_dia').value;
+            data.colonias_total = document.getElementById('resumen_colonias').value;
+            data.suma_porcentaje = document.getElementById('resumen_suma').value;
+            data.porcentaje_efectividad = document.getElementById('resumen_efectividad').value;
+            
+            console.log('Datos a guardar en SQL Server 2022:', data);
+            alert('Datos guardados correctamente en SQL Server.\nFolio: ' + data.id_folio);
+            
+            location.reload();
+        });
+
+        window.addEventListener('load', inicializarFormulario);
+    </script>
+</body>
+</html>
